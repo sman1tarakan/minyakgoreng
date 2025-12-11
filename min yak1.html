@@ -1,0 +1,298 @@
+html>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jessica and Regita Playlist</title>
+    <style>
+        /* CSS untuk Styling */
+        :root {
+            --electric-blue: #8eacca; /* Warna Biru Elektrik */
+            --dark-background:  #334dae;
+            --text-color: #f2f2f2 ;
+            --highlight-color: #ffad33;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--dark-background);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--electric-blue);
+            color: var(--dark-background);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .movie-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .movie-card {
+            background-color: #17175f;
+            border: 2px solid var(--electric-blue);
+            border-radius: 10px;
+            width: 250px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 0 15px #0000b3(0, 175, 255, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 175, 255, 0.8);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--highlight-color);
+        }
+
+        .movie-card h3 {
+            color: var(--highlight-color);
+            font-size: 1.2em;
+            margin-top: 0;
+        }
+
+        .btn-detail {
+            background-color: var(--electric-blue);
+            color: var(--dark-background);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-detail:hover {
+            background-color: #007ACC; /* sedikit lebih gelap */
+        }
+
+        /* Styling Pop-up (Modal) */
+        .modal {
+            display: none; /* Tersembunyi secara default */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: var(--dark-background);
+            margin: 5% auto;
+            padding: 20px;
+            border: 3px solid var(--electric-blue);
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px var(--electric-blue);
+            text-align: center;
+        }
+
+        .close-btn {
+            color: var(--electric-blue);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--highlight-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #1B263B;
+            color: var(--electric-blue);
+            margin-top: 40px;
+            border-top: 2px solid var(--electric-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1></h1>
+    </header>
+
+    <div class="container">
+        <div class="movie-list">
+
+            <div class="movie-card" onclick="openModal('Lagu “Cause You Have To” menggambarkan perasaan melakukan sesuatu karena terpaksa, bukan karena keinginan sendiri menjalani hubungan atau keadaan yang terasa berat, tapi tetap bertahan karena merasa harus.')">
+                <img src="luni.jpeg" alt="Poster Film F1">
+                <h3>Cause You Have To</h3>
+                <p>"Do you only love me ' cause you have to?"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+
+            <div class="movie-card" onclick="openModal('Lagu ini menggambarkan rasa rindu yang sangat besar terhadap seseorang. Perasaannya begitu kuat seolah-olah semuanya terasa “XXL” dan ia ingin orang itu kembali karena hubungan tersebut sangat berarti baginya.')">
+                <img src="luni.jpeg" alt="Poster Avengers: Endgame">
+                <h3>XXL</h3>
+                <p> "Backseat secrets we won't ever tell, I miss you double XL"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+
+            <div class="movie-card" onclick="openModal('Lagu ini tentang kagum pada seseorang yang terasa terlalu sempurna, sampai penyanyinya merasa orang itu “di luar jangkauannya.” Namun ada juga rasa syukur dan bahagia karena tetap bisa bersama orang tersebut.')">
+                <img src="luni.jpeg" alt="Poster Interstellar">
+                <h3>Out Of My League</h3>
+                <p>"She's out of my league in every single way"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+
+            <div class="movie-card" onclick="openModal('Lagu ini bercerita tentang kerinduan yang dalam pada seseorang yang sudah pergi, serta perasaan hampa dan kehilangan setelah hubungan itu berakhir. Penyanyinya masih berharap bisa kembali, meski tahu keadaan sudah berubah.')">
+                <img src="luni.jpeg" alt="Poster A Working Man">
+                <h3>Alonica</h3>
+                <p>"I feel most at home when I'm back in Alonica"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+
+            <div class="movie-card" onclick="openModal('Lagu ini menggambarkan cinta yang sangat dalam bahwa apa pun yang terjadi, orang yang dicintai tetap menjadi satu-satunya yang paling berarti dan tak tergantikan.')">
+                <img src="mamas.jpeg" alt="Poster The Shadow Stray">
+                <h3>You!</h3>
+                <p>"You, I'm nothing without you"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+            <div class="movie-card" onclick="openModal('Lagu ini tentang seseorang yang ingin mantannya menyesal dan merasa sedih setelah putus, supaya mantan itu sadar akan kehilangan dirinya. Intinya, keinginan untuk menunjukkan bahwa ia layak dan tidak mudah digantikan.')">
+                <img src="mamas.jpeg" alt="Poster Dunkirk">
+                <h3>Sad</h3>
+                <p>"Cause I know that I will never get you back"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini menggambarkan cinta yang sangat besar, sampai penyanyinya rela melakukan apa saja demi orang yang ia sayangi, bahkan jika itu berat atau tidak dibalas sama besar.')">
+                <img src="mamas.jpeg" alt="Poster The Old Guard 2">
+                <h3>Anything 4 U</h3>
+                <p>"I'll do anything for you" </p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini adalah ungkapkan cinta dan terima kasih kepada orang tua, seolah-olah setiap pertemuan bisa menjadi yang terakhir. Isinya tentang menghargai waktu bersama dan menyadari betapa pentingnya keluarga.')">
+                <img src="mamas.jpeg" alt="Poster John Wick">
+                <h3>If This Is The Last Time</h3>
+                <p>"I don't wanna cry, I'm bad at goodbye , If this is the last time"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini menggambarkan hubungan yang tidak sehat, di mana dua orang saling menyakiti tetapi tetap sulit melepaskan karena sudah terlanjur terikat. Ada rasa cinta, tapi juga banyak luka dan ketidakpastian.')">
+                <img src="GG BB.jpeg" alt="Poster Venom: Let There Be Carnage">
+                <h3>Dna</h3>
+                <p>"Oh, it's just not in my DNA, To love you only halfway"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini tentang bangkit dari sakit hati dan membuktikan bahwa ia bisa menjalani hidup lebih baik setelah disakiti. Intinya, tidak ingin terus terpuruk dan memilih untuk maju.')">
+                <img src="GG BB.jpeg" alt="Poster Venom: Let There Be Carnage">
+                <h3>Live It Down</h3>
+                <p>"Be the first to let you live it down"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini tentang hubungan yang tidak pernah resmi, tapi meninggalkan luka layaknya hubungan sungguhan. Penyanyinya merasa kehilangan dan sakit hati meskipun mereka sebenarnya tidak benar-benar menjadi pasangan.')">
+                <img src="GG BB.jpeg" alt="Poster Venom: Let There Be Carnage">
+                 <h3>Ex I Never Had</h3>
+                <p>"Would you please stop actin' like the ex I never had?"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini menggambarkan keinginan untuk menjauh dari hubungan yang terasa melelahkan, tetapi di sisi lain masih ada rasa sayang sehingga sulit benar-benar pergi. Ada konflik antara ingin pergi dan masih terikat secara emosional.')">
+                <img src="GG BB.jpeg" alt="Poster Venom: Let There Be Carnage">
+                <h3>Get Away</h3>
+                <p>"Damn, how could anybody let you get away, get away? I won't let you get away"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+            <div class="movie-card" onclick="openModal('Lagu ini bercerita tentang rindu dan penyesalan setelah kehilangan seseorang, di mana segala hal yang dulu indah kini terasa hampa tanpa orang tersebut. Lagu ini menggambarkan suasana hati yang kosong dan penuh kerinduan.')">
+                <img src="kinda.jpeg" alt="Poster Venom: Let There Be Carnage">
+                <h3>Pink Skies</h3>
+                <p>"That it's better, you and I, under pink skies"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini tentang ingin tahu di mana dan dengan siapa mantan berada, karena masih terikat secara emosional. Ada rasa cemburu, penasaran, dan sulit benar-benar move on.')">
+                <img src="kinda.jpeg" alt="Poster Venom: Let There Be Carnage">
+                <h3>Current Location</h3>
+                <p>"I need my current location, To be your current location"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini tentang perasaan campur aduk dalam hubungan, di mana satu sisi ingin tetap bersama, tapi sisi lain merasa hubungan itu tidak akan berhasil. Ada tarik-ulurnya perasaan antara “iya” dan “tidak.”')">
+                <img src="kinda.jpeg" alt="Poster Venom: Let There Be Carnage">
+                 <h3>Yes, Babe, No Way</h3>
+                <p>"Everything was better when, You would call and I'd be like "yea, babe""</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+             <div class="movie-card" onclick="openModal('Lagu ini tentang mulainya rasa suka yang kuat pada seseorang dan keinginan untuk lebih dekat dengannya. Sederhana, manis, dan menggambarkan perasaan jatuh cinta yang ringan.')">
+                <img src="kinda.jpeg" alt="Poster Venom: Let There Be Carnage">
+                <h3>Like You Lots</h3>
+                <p>"And I'm thinking we should make out if you want me still"</p>
+                <button class="btn-detail">Lihat Detail</button>
+            </div>
+    </div>
+
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--electric-blue);"></h2>
+            <p id="modalText"></p>
+            
+        </div>
+    </div>
+
+    <footer>
+        <p>Jessica and Regita Playlist</p>
+    </footer>
+
+    <script>
+        // Mendapatkan elemen modal
+        var modal = document.getElementById("movieModal");
+        var modalTitle = document.getElementById("modalTitle");
+        var modalText = document.getElementById("modalText");
+
+        // Fungsi untuk membuka modal dan mengisi konten
+        function openModal(title, description) {
+            modalTitle.textContent = title;
+            modalText.textContent = description;
+            modal.style.display = "block";
+        }
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Menutup modal jika pengguna mengklik di luar area modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
